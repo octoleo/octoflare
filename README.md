@@ -13,6 +13,24 @@ Worker, wire up a tunnel - is one command.
 Linted by [#ShellCheck](https://github.com/koalaman/shellcheck), tested with
 [bats-core](https://github.com/bats-core/bats-core) against a mock Cloudflare API.
 
+## Ubuntu packages
+
+The [OctoLeo package feed](https://get.vastdevelopmentmethod.com/assets/install.html?owner=octoleo)
+serves stable releases for Ubuntu 24.04 (Noble) and 26.04 (Resolute) on AMD64.
+From a trusted checkout, run the feed setup once. It verifies the registry key
+against [.github/vdm-apt-fingerprint](.github/vdm-apt-fingerprint) and configures APT's `Signed-By` keyring.
+
+```bash
+sudo bash scripts/configure-vdm-apt.sh
+sudo apt update
+apt-cache policy octoflare
+sudo apt install octoflare
+sudo apt install --only-upgrade octoflare
+sudo apt remove octoflare
+```
+
+Use APT to upgrade and remove this installation.
+
 ## Highlights
 
 * **Every free Cloudflare feature**: zones, DNS (with BIND import/export and batch), zone settings,

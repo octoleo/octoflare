@@ -1014,6 +1014,10 @@ installedScriptPath() {
 }
 
 cmd_self_update() {
+  if [[ $0 -ef /usr/bin/octoflare ]] && dpkg-query -S /usr/bin/octoflare >/dev/null 2>&1; then
+    printf '%s\n' 'This installation is managed by APT. Use apt to upgrade or remove octoflare.' >&2
+    return 1
+  fi
   local script dir tmp url name lib_dir
   script="$(installedScriptPath)"
   dir="$(dirname "$script")"
@@ -1059,6 +1063,10 @@ uninstallHomeIsSafe() {
 # unattended runs answer the confirmation automatically, so the guard is what protects a
 # mis-set OCTOFLARE_HOME (e.g. $HOME or /) from being wiped.
 cmd_self_uninstall() {
+  if [[ $0 -ef /usr/bin/octoflare ]] && dpkg-query -S /usr/bin/octoflare >/dev/null 2>&1; then
+    printf '%s\n' 'This installation is managed by APT. Use apt to upgrade or remove octoflare.' >&2
+    return 1
+  fi
   local script lib_dir home home_note
   script="$(installedScriptPath)"
   lib_dir="${OCTOFLARE_LIB_DIR:-}"
